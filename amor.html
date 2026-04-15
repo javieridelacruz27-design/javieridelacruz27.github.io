@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+}
+
+/* VIDEO DE FONDO */
+#videoFondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* CAPA OSCURA */
+#overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: -1;
+}
+
+/* LOGIN */
+#login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+input {
+    padding: 10px;
+    font-size: 20px;
+    text-align: center;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: pink;
+    cursor: pointer;
+}
+
+/* MAIN */
+.hidden {
+    display: none;
+}
+
+#main {
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* TEXTO */
+#texto {
+    padding: 40px 20px;
+    font-size: 22px;
+    white-space: pre-line;
+    text-align: center;
+}
+
+/* CORAZONES */
+.heart {
+    position: fixed;
+    color: pink;
+    font-size: 20px;
+    animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* FOTOS */
+#fotos {
+    margin: 40px 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#fotos img {
+    width: 120px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px pink;
+}
+
+/* ESCENA FINAL */
+#escenaFinal {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:none;
+    overflow:hidden;
+}
+
+.rebote {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 15px pink;
+}
+
+/* ESCENA AMOR */
+#escenaAmor {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background: linear-gradient(#0a1f0a, #000);
+}
+
+#escenaAmor h1 {
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+.botones {
+    position: relative;
+}
+
+#no {
+    position: absolute;
+}
+
+#mensajeRespuesta {
+    margin-top: 30px;
+    font-size: 30px;
+}
+
+/* 💖 NUEVO FINAL */
+#finalLove {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    background: radial-gradient(circle, #2a002a, #000);
+    overflow:hidden;
+}
+
+#finalLove h1 {
+    font-size: 45px;
+    color: pink;
+    text-shadow: 0 0 20px white;
+}
+
+.flor {
+    position: absolute;
+    font-size: 30px;
+    animation: flotar 3s infinite ease-in-out;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-25px); }
+    100% { transform: translateY(0px); }
+}
+
+</style>
+</head>
+
+<body>
+
+<video id="videoFondo" autoplay muted loop>
+    <source src="video juntos.mp4">
+</video>
+
+<div id="overlay"></div>
+
+<div id="login">
+    <h2>Ingresa nuestro código ❤️</h2>
+    <input type="password" id="pin">
+    <button onclick="verificar()">Entrar</button>
+</div>
+
+<div id="main" class="hidden">
+    <audio id="musica" loop>
+        <source src="Dracula  Caribbean Blue musica.mp3">
+    </audio>
+
+    <div id="texto"></div>
+
+    <div id="fotos">
+        <img src="jutnos amor.jpeg">
+        <img src="2.jpeg">
+        <img src="3.jpeg">
+    </div>
+</div>
+
+<!-- ESCENA FINAL -->
+<div id="escenaFinal">
+    <audio id="musicaFinal" loop>
+        <source src="romantica.mp3">
+    </audio>
+
+    <img src="5.jpeg" class="rebote">
+    <img src="6.jpeg" class="rebote">
+    <img src="7.jpeg" class="rebote">
+    <img src="8.jpeg" class="rebote">
+    <img src="9.jpeg" class="rebote">
+    <img src="10.jpeg" class="rebote">
+    <img src="11.jpeg" class="rebote">
+    <img src="12.jpeg" class="rebote">
+    <img src="13.jpeg" class="rebote">
+    <img src="14.jpeg" class="rebote">
+    <img src="15.jpeg" class="rebote">
+    <img src="16.jpeg" class="rebote">
+    <img src="17.jpeg" class="rebote">
+</div>
+
+<!-- ESCENA AMOR -->
+<div id="escenaAmor">
+    <h1>¿Me amas? ❤️</h1>
+
+    <div class="botones">
+        <button onclick="respuesta(true)">Sí 😊</button>
+        <button id="no" onmouseover="moverNo()">No 😢</button>
+    </div>
+
+    <div id="mensajeRespuesta"></div>
+</div>
+
+<!-- 💖 FINAL -->
+<div id="finalLove">
+    <h1>
+        💖 Feliz 2 años con 8 meses 💖<br>
+        Te amo con todo mi corazón
+    </h1>
+</div>
+
+<script>
+
+function verificar() {
+    var pin = document.getElementById("pin").value;
+
+    if (pin === "150923") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("main").classList.remove("hidden");
+        document.getElementById("musica").play().catch(()=>{});
+        iniciar();
+    }
+}
+
+/*  */
+var mensaje = `
+Hola... Quiero empezar diciéndote que lo siento. De verdad me disculpo por 
+todo lo que hice mal y por hacerte sentir así. Sé que tú eras la única persona que me
+ amaba tal y como soy, y aun así, te hice sentir insegura.
+ 
+ 
+ Sé que había cosas que te dolían... como esa persona y aunque yo la rechacé, entiendo por qué te hacía sentir mal. También
+  sé que muchas veces estuve con personas o situaciones que tú sabías 
+  que no eran buenas para mí... y aún así no cambié. Eso estuvo mal.
+   Lo que más me duele es que hubo momentos donde debí quedarme contigo… 
+   
+   
+   y no lo hice. Y cuando tuve otra oportunidad, volví a caer en lo mismo. 
+   No le echo la culpa a nadie… yo sé que fui yo. Yo sé que la regué. Pero también sé algo muy claro: Te amo. Y no he podido dejar
+    de pensar en ti, ni en todo lo que vivimos durante estos 3 años. No fueron cualquier cosa para mí. Solo quiero que, por un momento, pienses en nosotros...
+     En lo que fuimos, y en lo que pudimos seguir siendo. y que nunca te dejare de amar porque tu eres la chica de mi sueños
+      y siempre lo seras porque tu eres por la cual sali de ese lugar oscuro
+       qe tanto me costo salir teamo sireth se que no te gustara esto lo que hice por 8 horas y que amas lo veras pero te digo algo en verdad te amo y quier
+       
+       
+       o pormeterte esa promesa de estaa tu lado y tener los tres hijos que anelamos
+        tener nosotros en nuesto casa de lleno de arboles rodiados de animaes de bosques pero en
+         verdad me encantas y que nuca te e dejado de amar como aquel dias que llegaste al servisio social teamo 
+         Te amo ❤️ ;
+`;
+
+var i = 0;
+
+function escribir() {
+    if (i < mensaje.length) {
+        let texto = document.getElementById("texto");
+        texto.innerHTML += mensaje.charAt(i);
+        i++;
+
+        let main = document.getElementById("main");
+        main.scrollTop = main.scrollHeight;
+
+        setTimeout(escribir, 35);
+    } else {
+        escenaFinal();
+    }
+}
+
+function escenaFinal() {
+    document.getElementById("escenaFinal").style.display = "block";
+    document.getElementById("musicaFinal").play().catch(()=>{});
+
+    let imgs = document.querySelectorAll(".rebote");
+
+    imgs.forEach(img => {
+        let x = Math.random() * window.innerWidth;
+        let y = Math.random() * window.innerHeight;
+        let dx = (Math.random()*4)+2;
+        let dy = (Math.random()*4)+2;
+
+        function mover() {
+            x += dx;
+            y += dy;
+
+            if (x <= 0 || x >= window.innerWidth - 90) dx *= -1;
+            if (y <= 0 || y >= window.innerHeight - 90) dy *= -1;
+
+            img.style.left = x + "px";
+            img.style.top = y + "px";
+
+            requestAnimationFrame(mover);
+        }
+
+        mover();
+    });
+
+    setTimeout(() => {
+        document.getElementById("escenaFinal").style.display = "none";
+        document.getElementById("escenaAmor").style.display = "flex";
+    }, 10000);
+}
+
+/* BOTÓN NO */
+function moverNo() {
+    let btn = document.getElementById("no");
+    btn.style.top = Math.random() * 300 + "px";
+    btn.style.left = Math.random() * 300 + "px";
+}
+
+/* 💖 SI */
+function respuesta(si) {
+    if (si) {
+        document.getElementById("escenaAmor").style.display = "none";
+        document.getElementById("finalLove").style.display = "flex";
+
+        setInterval(() => {
+            let el = document.createElement("div");
+            el.className = "flor";
+            el.innerHTML = Math.random() > 0.5 ? "🌹" : "💖";
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.top = "-50px";
+
+            document.getElementById("finalLove").appendChild(el);
+
+            setTimeout(() => el.remove(), 5000);
+        }, 200);
+
+    } else {
+        document.getElementById("mensajeRespuesta").innerHTML = "😭💔 nooo...";
+    }
+}
+
+function iniciar() {
+    document.getElementById("texto").innerHTML = "";
+    escribir();
+}
+
+</script>
+
+</body>
+</html>
